@@ -15,7 +15,8 @@ jobs:
         run: |
           gh release download v2 --repo realikekjh/whalefly-v2 --pattern 'whalefly-stage2-split.*'
           cat whalefly-stage2-split.z01 whalefly-stage2-split.z02 whalefly-stage2-split.zip > merged.zip
-          unzip -o merged.zip
+          unzip -o merged.zip || true
+          echo "107e87a6fde7fa821a72f60e090d7c76a021d94c03c7df777fdccdeb52af3e7f  paper-plane-subproject-stage2.apk" | sha256sum -c -
           mv paper-plane-subproject-stage2.apk whalefly-v2.apk
           gh release upload v2 whalefly-v2.apk --repo realikekjh/whalefly-v2 --clobber
           gh release delete-asset v2 whalefly-stage2-split.z01 --repo realikekjh/whalefly-v2 --yes
